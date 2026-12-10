@@ -3,259 +3,296 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>승현님 비서 회의실</title>
+<title>Nyom Office · 승현님 비서 본부</title>
 <style>
   :root {
-    --bg: #fbf6ef;
+    --bg: #f6efe6;
     --surface: #ffffff;
-    --surface-soft: #f6ede2;
-    --border: #e8d9c8;
-    --text: #2e241d;
-    --text-muted: #7f6e62;
+    --surface-soft: #efe6da;
+    --border: #e5d8c8;
+    --ink: #222934;
+    --text-muted: #766b5f;
     --accent: #ff7a3d;
-    --accent-soft: #fff0e6;
-    --muse: #2bb3a3;
+    --accent-soft: #fff1e8;
+    --muse: #25a798;
     --muse-soft: #e6f7f5;
-    --user: #7c6cf0;
-    --user-soft: #f0edff;
+    --user: #6c5ce7;
+    --user-soft: #efedff;
+    --green: #4cd98d;
     --danger: #dc4c46;
-    --shadow: 0 10px 28px rgba(84, 54, 30, 0.09);
-    --radius: 22px;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #171310;
-      --surface: #231d19;
-      --surface-soft: #2e2520;
-      --border: #40342c;
-      --text: #f7efe7;
-      --text-muted: #b0a094;
-      --accent: #ff8c52;
-      --accent-soft: #3a2419;
-      --muse: #44cbb9;
-      --muse-soft: #17332f;
-      --user: #9b8eff;
-      --user-soft: #26223d;
-      --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-    }
+    --shadow: 0 10px 30px rgba(60, 42, 24, 0.08);
+    --radius: 24px;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; padding: 0; background: var(--bg); color: var(--text);
+    margin: 0; padding: 0;
+    background: linear-gradient(180deg, #f3ebdf 0%, #f8f3ec 100%);
+    color: var(--ink);
     font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    min-height: 100dvh; overflow-x: hidden;
+    min-height: 100dvh;
+    overflow-x: hidden;
   }
   .app-shell {
-    max-width: 1120px; margin: 0 auto;
-    padding: 12px 12px calc(22px + env(safe-area-inset-bottom));
-    display: flex; flex-direction: column; gap: 12px;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 14px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
   }
-  @media (min-width: 860px) {
-    .app-shell {
-      display: grid; grid-template-columns: 1.08fr 0.92fr; align-items: start;
-      gap: 18px; padding: 18px 20px 28px;
-    }
-    .stage-col { position: sticky; top: 18px; }
-  }
-  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px 2px; }
-  .brand { display: flex; align-items: center; gap: 9px; }
-  .brand-badge {
-    width: 36px; height: 36px; border-radius: 13px;
-    background: linear-gradient(145deg, #ff9966, #ff6b2b);
-    color: #fff; display: grid; place-items: center; font-weight: 800; font-size: 18px;
-    box-shadow: 0 4px 12px rgba(255, 107, 43, 0.3);
-  }
-  .brand-title { font-weight: 800; font-size: 18px; line-height: 1.1; }
-  .brand-sub { font-size: 11px; color: var(--text-muted); }
-  .top-actions { display: flex; gap: 6px; }
-  .pill-btn {
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600;
-    cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-  }
-  .pill-btn:active { transform: scale(0.96); }
 
-  .room-card {
+  /* Header like Miel Office */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 2px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand-logo {
+    width: 44px; height: 44px; border-radius: 14px;
+    background: #202938; color: #ffffff;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 20px; letter-spacing: -0.5px;
+    box-shadow: 0 6px 14px rgba(32, 41, 56, 0.22);
+  }
+  .brand-title { font-weight: 800; font-size: 21px; letter-spacing: -0.4px; line-height: 1.15; }
+  .brand-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+  .date-pill {
     background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+    border-radius: 999px; padding: 7px 12px; font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04); white-space: nowrap;
   }
-  .canvas-wrap {
-    position: relative; width: 100%; aspect-ratio: 4 / 3.1;
-    background: radial-gradient(circle at 50% 25%, #fff9f0 0%, #f3e4d2 100%);
-    touch-action: pan-y; cursor: grab;
-  }
-  @media (prefers-color-scheme: dark) {
-    .canvas-wrap { background: radial-gradient(circle at 50% 25%, #2f2620 0%, #1a1511 100%); }
-  }
-  .canvas-wrap.night { background: radial-gradient(circle at 50% 20%, #232946 0%, #121629 100%); }
-  #officeCanvas { width: 100%; height: 100%; display: block; }
-  .room-overlay-top {
-    position: absolute; top: 10px; left: 10px; right: 10px;
-    display: flex; justify-content: space-between; align-items: center; pointer-events: none;
-  }
-  .live-chip {
-    pointer-events: auto; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
-    color: #2e241d; border-radius: 999px; padding: 4px 10px;
-    font-size: 11px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
-  }
-  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: #e59326; }
-  .live-dot.ok { background: #2ea44f; box-shadow: 0 0 0 3px rgba(46,164,79,0.22); animation: pulse 1.8s infinite; }
-  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.65; transform: scale(1.2); } }
-  .hint-chip {
-    background: rgba(46, 36, 29, 0.62); color: #fff; border-radius: 999px; padding: 4px 9px; font-size: 10.5px;
-  }
+  .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #e59326; }
+  .live-dot.ok { background: var(--green); box-shadow: 0 0 0 3px rgba(76, 217, 141, 0.25); }
 
-  .agent-strip {
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding: 10px;
-    border-top: 1px solid var(--border); background: var(--surface-soft);
-  }
-  .agent-mini {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 15px;
-    padding: 8px; display: flex; flex-direction: column; gap: 4px; cursor: pointer; min-width: 0;
-  }
-  .agent-mini.active { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(255, 122, 61, 0.16); }
-  .agent-head { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
-  .agent-name { font-weight: 800; font-size: 13.5px; display: flex; align-items: center; gap: 4px; white-space: nowrap; }
-  .dot-tag { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
-  .agent-zone { font-size: 10.5px; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .zone-select {
-    width: 100%; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
-    border-radius: 9px; padding: 3px 5px; font-size: 11px; font-family: inherit;
-  }
-
-  .panel-card {
-    background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
-    display: flex; flex-direction: column; min-width: 0;
-  }
-  .tabs {
-    display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface-soft);
-    padding: 5px; gap: 4px; border-bottom: 1px solid var(--border);
+  /* Pill Tab Bar */
+  .tab-bar {
+    display: flex; gap: 6px; padding: 5px;
+    background: rgba(229, 216, 200, 0.55);
+    border-radius: 999px; overflow-x: auto;
   }
   .tab-btn {
-    border: none; background: transparent; color: var(--text-muted); font-weight: 700; font-size: 14px;
-    padding: 9px 6px; border-radius: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 5px;
+    flex: 1; min-width: 72px; border: none; background: transparent;
+    color: var(--text-muted); font-weight: 700; font-size: 13.5px;
+    padding: 9px 12px; border-radius: 999px; cursor: pointer; white-space: nowrap;
+    transition: all 0.18s ease;
   }
-  .tab-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
-  .tab-body { padding: 12px; display: none; flex-direction: column; gap: 10px; }
-  .tab-body.active { display: flex; }
+  .tab-btn.active {
+    background: var(--surface); color: var(--ink);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+  }
 
-  .chat-list { display: flex; flex-direction: column; gap: 9px; max-height: 340px; overflow-y: auto; padding-right: 2px; }
+  .view-panel { display: none; flex-direction: column; gap: 14px; }
+  .view-panel.active { display: flex; }
+
+  /* Hero Workspace Card */
+  .card {
+    background: var(--surface); border: 1px solid rgba(229, 216, 200, 0.8);
+    border-radius: var(--radius); box-shadow: var(--shadow); padding: 18px;
+  }
+  .tag-pill {
+    display: inline-block; background: var(--surface-soft); color: var(--text-muted);
+    font-size: 11.5px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .hero-title {
+    font-size: 22px; font-weight: 800; line-height: 1.32; letter-spacing: -0.5px; margin: 0 0 8px;
+  }
+  .hero-highlight {
+    background: linear-gradient(180deg, transparent 58%, #d2f4e2 58%);
+    padding: 0 3px;
+  }
+  .hero-desc { font-size: 13px; color: var(--text-muted); margin: 0 0 14px; line-height: 1.45; }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .stat-chip {
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 999px; padding: 7px 13px; font-size: 12.5px; font-weight: 700;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .stat-chip.dark { background: #202938; color: #fff; border-color: #202938; }
+
+  /* 3D Isometric Illustration Card */
+  .office-card { padding: 12px; }
+  .scene-wrap {
+    position: relative; width: 100%; border-radius: 18px; overflow: hidden;
+    background: #eed8bd;
+  }
+  .scene-img {
+    width: 100%; height: auto; display: block; user-select: none; -webkit-user-drag: none;
+  }
+  .pin {
+    position: absolute; transform: translate(-50%, -50%);
+    background: rgba(30, 37, 48, 0.86); backdrop-filter: blur(6px);
+    color: #ffffff; border: 1.5px solid rgba(255,255,255,0.22);
+    border-radius: 999px; padding: 5px 10px;
+    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 5px;
+    cursor: pointer; box-shadow: 0 6px 14px rgba(0,0,0,0.22);
+    transition: transform 0.18s ease, background 0.18s ease;
+    animation: floatPin 3.2s ease-in-out infinite;
+  }
+  .pin:nth-child(even) { animation-delay: 1.2s; }
+  .pin:hover, .pin.active {
+    background: #ff7a3d; border-color: #fff; transform: translate(-50%, -54%) scale(1.06);
+    z-index: 5;
+  }
+  .pin-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+  @keyframes floatPin {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: -3px; }
+  }
+  .scene-caption {
+    text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 10px; font-weight: 600;
+  }
+
+  /* Selected Part Drawer */
+  .part-detail {
+    margin-top: 12px; padding: 13px; border-radius: 16px;
+    background: #faf5ee; border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .part-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .part-name { font-weight: 800; font-size: 15px; }
+  .part-owner { font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 3px 9px; border-radius: 999px; }
+  .part-msg { font-size: 13px; color: var(--ink); line-height: 1.45; }
+  .part-actions { display: flex; gap: 6px; }
+
+  /* Chat */
+  .chat-list { display: flex; flex-direction: column; gap: 10px; max-height: 380px; overflow-y: auto; padding-right: 2px; }
   .msg { display: flex; flex-direction: column; gap: 3px; max-width: 88%; }
   .msg.user { align-self: flex-end; align-items: flex-end; }
   .msg-meta { font-size: 11px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
-  .msg-bubble { padding: 9px 12px; border-radius: 15px; font-size: 13.5px; line-height: 1.45; word-break: break-word; }
+  .msg-bubble { padding: 10px 13px; border-radius: 16px; font-size: 13.5px; line-height: 1.48; word-break: break-word; }
   .msg.nyom .msg-bubble { background: var(--accent-soft); border: 1px solid rgba(255,122,61,0.22); border-top-left-radius: 4px; }
-  .msg.muse .msg-bubble { background: var(--muse-soft); border: 1px solid rgba(43,179,163,0.22); border-top-left-radius: 4px; }
-  .msg.user .msg-bubble { background: var(--user-soft); border: 1px solid rgba(124,108,240,0.25); border-top-right-radius: 4px; }
-  .mention-bar { display: flex; gap: 6px; flex-wrap: wrap; }
+  .msg.muse .msg-bubble { background: var(--muse-soft); border: 1px solid rgba(37,167,152,0.22); border-top-left-radius: 4px; }
+  .msg.user .msg-bubble { background: var(--user-soft); border: 1px solid rgba(108,92,231,0.24); border-top-right-radius: 4px; }
+  .mention-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
   .mention-chip {
-    border: 1px solid var(--border); background: var(--surface-soft); color: var(--text);
-    border-radius: 999px; padding: 4px 9px; font-size: 11.5px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border); background: var(--surface-soft); color: var(--ink);
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
   }
-  .chat-input-row { display: flex; gap: 6px; }
+  .input-row { display: flex; gap: 7px; }
   .input-box {
-    flex: 1; min-width: 0; border: 1px solid var(--border); background: var(--surface-soft);
-    color: var(--text); border-radius: 13px; padding: 9px 11px; font-size: 13.5px; font-family: inherit;
+    flex: 1; min-width: 0; border: 1px solid var(--border); background: #faf5ee; color: var(--ink);
+    border-radius: 14px; padding: 10px 12px; font-size: 13.5px; font-family: inherit;
   }
   .send-btn {
-    border: none; background: var(--accent); color: #fff; border-radius: 13px;
-    padding: 0 14px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0;
+    border: none; background: #202938; color: #fff; border-radius: 14px;
+    padding: 0 16px; font-weight: 700; font-size: 13px; cursor: pointer; flex-shrink: 0;
   }
 
-  .task-filter { display: flex; gap: 6px; flex-wrap: wrap; }
+  /* Tasks */
+  .task-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
   .filter-chip {
     border: 1px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
-    border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer;
+    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600; cursor: pointer;
   }
-  .filter-chip.active { background: var(--text); color: var(--surface); border-color: var(--text); }
-  .task-list { display: flex; flex-direction: column; gap: 8px; }
+  .filter-chip.active { background: #202938; color: #fff; border-color: #202938; }
+  .task-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
   .task-item {
-    border: 1px solid var(--border); background: var(--surface-soft); border-radius: 14px;
-    padding: 10px 11px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+    border: 1px solid var(--border); background: #faf5ee; border-radius: 15px;
+    padding: 11px 12px; display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
   }
-  .task-main { min-width: 0; flex: 1; }
-  .task-title { font-size: 13.5px; font-weight: 600; line-height: 1.35; }
+  .task-title { font-size: 13.5px; font-weight: 700; line-height: 1.38; }
   .task-title.done { text-decoration: line-through; color: var(--text-muted); }
-  .task-tags { display: flex; gap: 5px; margin-top: 5px; flex-wrap: wrap; }
-  .tag { font-size: 10.5px; padding: 2px 7px; border-radius: 999px; font-weight: 600; background: var(--surface); border: 1px solid var(--border); }
+  .task-tags { display: flex; gap: 5px; margin-top: 6px; flex-wrap: wrap; }
+  .tag { font-size: 11px; padding: 2px 8px; border-radius: 999px; font-weight: 700; background: var(--surface); border: 1px solid var(--border); }
   .status-btn {
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 9px; padding: 5px 8px; font-size: 11px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 10px; padding: 6px 9px; font-size: 11.5px; font-weight: 700; cursor: pointer; flex-shrink: 0;
   }
 
+  /* Tokens */
   .token-card {
-    border: 1px solid var(--border); background: var(--surface-soft); border-radius: 15px;
-    padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    border: 1px solid var(--border); background: #faf5ee; border-radius: 18px;
+    padding: 14px; display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px;
   }
   .token-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-  .token-name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 6px; }
-  .token-num { font-family: monospace; font-size: 14px; font-weight: 700; }
-  .bar-bg { height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; }
+  .token-name { font-weight: 800; font-size: 15px; display: flex; align-items: center; gap: 7px; }
+  .dot-tag { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .token-num { font-family: monospace; font-size: 14px; font-weight: 800; }
+  .bar-bg { height: 11px; border-radius: 999px; background: var(--border); overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
-  .token-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--text-muted); }
-  .token-edit-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; margin-top: 2px; }
+  .token-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-muted); }
+  .token-edit-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
   .mini-input {
-    border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 8px; padding: 5px 8px; font-size: 12px; font-family: monospace; min-width: 0;
-  }
-  .notice-box {
-    font-size: 11.5px; color: var(--text-muted); background: var(--surface-soft);
-    border: 1px solid var(--border); border-radius: 12px; padding: 9px 11px; line-height: 1.45;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+    border-radius: 10px; padding: 6px 9px; font-size: 12.5px; font-family: monospace; min-width: 0;
   }
 </style>
 </head>
 <body>
 <div class="app-shell">
-  <div class="stage-col">
-    <div class="topbar">
-      <div class="brand">
-        <div class="brand-badge">ㄴ</div>
-        <div>
-          <div class="brand-title">승현님 비서 회의실</div>
-          <div class="brand-sub">2.5D 클레이 오피스 · 뇸뇸 &amp; 뮤즈 공용</div>
-        </div>
-      </div>
-      <div class="top-actions">
-        <button class="pill-btn" id="themeBtn" type="button">☀️ 낮</button>
-        <button class="pill-btn" id="resetViewBtn" type="button">🔄 시점</button>
+  <!-- Header -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="brand-logo">N.</div>
+      <div>
+        <div class="brand-title">Nyom Office</div>
+        <div class="brand-sub">승현님 본부 · 6개 파트 가동 중</div>
       </div>
     </div>
-
-    <div class="room-card">
-      <div class="canvas-wrap" id="canvasWrap">
-        <canvas id="officeCanvas"></canvas>
-        <div class="room-overlay-top">
-          <div class="live-chip"><span class="live-dot" id="liveDot"></span><span id="roomStatusText">DB 연결 중...</span></div>
-          <div class="hint-chip">드래그 회전 · 캐릭터 탭</div>
-        </div>
-      </div>
-      <div class="agent-strip" id="agentStrip"></div>
+    <div class="date-pill">
+      <span class="live-dot" id="liveDot"></span>
+      <span id="todayLabel">2026.12.10</span>
     </div>
   </div>
 
-  <div class="panel-card">
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="chat" type="button">💬 회의실</button>
-      <button class="tab-btn" data-tab="tasks" type="button">✅ 할 일</button>
-      <button class="tab-btn" data-tab="tokens" type="button">🪙 잔여토큰</button>
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+    <button class="tab-btn active" data-tab="office" type="button">오피스</button>
+    <button class="tab-btn" data-tab="chat" type="button">채팅방</button>
+    <button class="tab-btn" data-tab="tasks" type="button">할 일</button>
+    <button class="tab-btn" data-tab="tokens" type="button">잔여토큰</button>
+  </div>
+
+  <!-- Tab 1: Office -->
+  <div class="view-panel active" id="panel-office">
+    <div class="card">
+      <div class="tag-pill">Workspace</div>
+      <h1 class="hero-title">승현님, <span class="hero-highlight">6개 파트가</span><br>대기 중이에요</h1>
+      <p class="hero-desc">공간이나 담당자 핀을 탭하면 최근 진행 현황과 메모를 바로 볼 수 있어요.</p>
+      <div class="chip-row">
+        <span class="stat-chip dark"><span class="live-dot" id="liveDotHero"></span><span id="roomStatusText">연결 중</span></span>
+        <span class="stat-chip">가동 6파트</span>
+        <span class="stat-chip">뇸뇸 &amp; 뮤즈</span>
+      </div>
     </div>
 
-    <div class="tab-body active" id="tab-chat">
+    <div class="card office-card">
+      <div class="scene-wrap">
+        <img class="scene-img" src="office-bg.png" alt="2.5D 클레이 비서 오피스">
+        <button class="pin" style="left:21%;top:34%;" data-part="meet" type="button"><span class="pin-dot"></span>대회의실</button>
+        <button class="pin active" style="left:56%;top:27%;" data-part="nyom" type="button"><span class="pin-dot"></span>지휘실 · 뇸뇸</button>
+        <button class="pin" style="left:79%;top:49%;" data-part="lounge" type="button"><span class="pin-dot"></span>라운지</button>
+        <button class="pin" style="left:24%;top:80%;" data-part="event" type="button"><span class="pin-dot"></span>경품 · 체험단</button>
+        <button class="pin" style="left:49%;top:82%;" data-part="muse" type="button"><span class="pin-dot"></span>서칭 · 뮤즈</button>
+        <button class="pin" style="left:75%;top:84%;" data-part="travel" type="button"><span class="pin-dot"></span>여행 · 쇼핑</button>
+      </div>
+      <div class="scene-caption">✦ 핀을 탭하면 파트별 상세가 열려요</div>
+
+      <div class="part-detail" id="partDetail"></div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Chat -->
+  <div class="view-panel" id="panel-chat">
+    <div class="card">
       <div class="chat-list" id="chatList"></div>
       <div class="mention-bar">
         <button class="mention-chip" data-mention="@뇸뇸 ">@뇸뇸</button>
         <button class="mention-chip" data-mention="@뮤즈 ">@뮤즈</button>
         <button class="mention-chip" data-mention="@전체 ">@전체</button>
       </div>
-      <div class="chat-input-row">
+      <div class="input-row">
         <input class="input-box" id="chatInput" type="text" placeholder="회의실에 한마디 남기기...">
         <button class="send-btn" id="sendChatBtn" type="button">전송</button>
       </div>
     </div>
+  </div>
 
-    <div class="tab-body" id="tab-tasks">
+  <!-- Tab 3: Tasks -->
+  <div class="view-panel" id="panel-tasks">
+    <div class="card">
       <div class="task-filter">
         <button class="filter-chip active" data-filter="all" type="button">전체</button>
         <button class="filter-chip" data-filter="doing" type="button">진행 중</button>
@@ -263,9 +300,9 @@
         <button class="filter-chip" data-filter="done" type="button">완료</button>
       </div>
       <div class="task-list" id="taskList"></div>
-      <div class="chat-input-row">
+      <div class="input-row">
         <input class="input-box" id="newTaskInput" type="text" placeholder="새 할 일 추가...">
-        <select class="zone-select" id="newTaskOwner" style="width:76px;flex:none;">
+        <select class="status-btn" id="newTaskOwner">
           <option value="뇸뇸">뇸뇸</option>
           <option value="뮤즈">뮤즈</option>
           <option value="승현">승현</option>
@@ -273,11 +310,14 @@
         <button class="send-btn" id="addTaskBtn" type="button">추가</button>
       </div>
     </div>
+  </div>
 
-    <div class="tab-body" id="tab-tokens">
+  <!-- Tab 4: Tokens -->
+  <div class="view-panel" id="panel-tokens">
+    <div class="card">
       <div id="tokenCards"></div>
-      <div class="notice-box">
-        💡 뇸뇸과 뮤즈가 작업할 때마다 잔여량·상태를 DB에 같이 기록해 둘 수 있어요. 직접 수치를 고쳐 저장할 수도 있어요!
+      <div class="hero-desc" style="margin:4px 0 0;">
+        💡 뇸뇸과 뮤즈가 작업할 때마다 잔여량·메모를 DB에 함께 기록해요. 직접 수치를 고쳐 저장할 수도 있어요!
       </div>
     </div>
   </div>
@@ -287,6 +327,10 @@
 (function() {
   const SUPABASE_URL = 'https://vrwoaqgqjepklxkcwqiw.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_QNH2fmANvNk_NUadipHgDA_Tl3fB0d9';
+
+  const now = new Date();
+  document.getElementById('todayLabel').textContent =
+    now.getFullYear() + '.' + String(now.getMonth()+1).padStart(2,'0') + '.' + String(now.getDate()).padStart(2,'0');
 
   async function sb(path, opts = {}) {
     const headers = Object.assign({
@@ -303,336 +347,61 @@
     return txt ? JSON.parse(txt) : null;
   }
 
-  const ZONES = {
-    work:   { label: '💻 워킹 데스크', gx: 1.35, gy: 1.45 },
-    search: { label: '🔍 서칭 존',     gx: 4.55, gy: 1.35 },
-    meet:   { label: '🪑 회의 테이블', gx: 3.05, gy: 3.10 },
-    lounge: { label: '☕ 라운지 소파', gx: 1.45, gy: 4.65 },
-    think:  { label: '💭 생각 코너',   gx: 4.65, gy: 4.55 }
+  const PARTS = {
+    nyom:   { title: '지휘실 · 뇸뇸', owner: '피클 비서', msg: '오사카·다낭 일정과 경품 루틴 챙기는 중!' },
+    muse:   { title: '서칭 · 뮤즈', owner: '메타 뮤즈', msg: '공용 회의실 출근 대기 중 ✨' },
+    meet:   { title: '대회의실', owner: '뇸뇸 & 뮤즈', msg: '안건 조율 및 브리핑 회의 공간이에요.' },
+    lounge: { title: '라운지', owner: '승현님', msg: '편하게 커피 한 잔 하며 보고 받는 곳 ☕' },
+    event:  { title: '경품 · 체험단팀', owner: '매일 10시 루틴', msg: '오늘 문체부 K-공감·교보교육재단 2건 응모 완료!' },
+    travel: { title: '여행 · 쇼핑팀', owner: '오사카 & 다낭', msg: '오늘 16:50 클룩 USJ 1+1 · 다낭 0.5박 숙소 대기 중' }
   };
 
-  let agents = [
-    { id: 'nyom', name: '뇸뇸', role: '피클 비서', color: '#ff7a3d', zone: 'work',   gx: 1.35, gy: 1.45, tx: 1.35, ty: 1.45, msg: '오사카·다낭 챙기는 중!' },
-    { id: 'muse', name: '뮤즈', role: '메타 뮤즈', color: '#2bb3a3', zone: 'search', gx: 4.55, gy: 1.35, tx: 4.55, ty: 1.35, msg: '회의실 출근 대기 ✨' },
-    { id: 'user', name: '승현', role: '대표님',    color: '#7c6cf0', zone: 'lounge', gx: 1.45, gy: 4.65, tx: 1.45, ty: 4.65, msg: '잘 돌아가나 구경 중' }
-  ];
-  let chats = [], tasks = [], tokens = [];
-  let taskFilter = 'all', selectedAgentId = 'nyom';
-  let isNight = sessionStorage.getItem('office_night') === '1';
+  let activePart = 'nyom';
+  let agents = [], chats = [], tasks = [], tokens = [];
+  let taskFilter = 'all';
 
-  const canvas = document.getElementById('officeCanvas');
-  const ctx = canvas.getContext('2d');
-  const wrap = document.getElementById('canvasWrap');
-  let yaw = 0, dragging = false, lastX = 0, tick = 0;
-
-  if (isNight) {
-    wrap.classList.add('night');
-    document.getElementById('themeBtn').textContent = '🌙 밤';
+  function renderPartDetail() {
+    const p = PARTS[activePart] || PARTS.nyom;
+    let liveMsg = p.msg;
+    if (activePart === 'nyom') {
+      const a = agents.find(x => x.id === 'nyom');
+      if (a && a.msg) liveMsg = a.msg;
+    } else if (activePart === 'muse') {
+      const a = agents.find(x => x.id === 'muse');
+      if (a && a.msg) liveMsg = a.msg;
+    }
+    const box = document.getElementById('partDetail');
+    box.innerHTML = `
+      <div class="part-head">
+        <span class="part-name">${p.title}</span>
+        <span class="part-owner">${p.owner}</span>
+      </div>
+      <div class="part-msg"></div>
+      <div class="part-actions">
+        <button class="status-btn" type="button" id="goChatFromPart">💬 채팅방에서 부르기</button>
+        <button class="status-btn" type="button" id="goTaskFromPart">✅ 할 일 보기</button>
+      </div>
+    `;
+    box.querySelector('.part-msg').textContent = liveMsg;
+    box.querySelector('#goChatFromPart').onclick = () => switchTab('chat');
+    box.querySelector('#goTaskFromPart').onclick = () => switchTab('tasks');
   }
 
-  function resizeCanvas() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const rect = wrap.getBoundingClientRect();
-    canvas.width = Math.max(300, Math.floor(rect.width * dpr));
-    canvas.height = Math.max(220, Math.floor(rect.height * dpr));
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  window.addEventListener('resize', resizeCanvas);
-  resizeCanvas();
-
-  function iso(gx, gy, gz = 0) {
-    const w = wrap.clientWidth || 360, h = wrap.clientHeight || 270;
-    const cx = gx - 3, cy = gy - 3;
-    const cos = Math.cos(yaw), sin = Math.sin(yaw);
-    const rx = cx * cos - cy * sin, ry = cx * sin + cy * cos;
-    const scale = Math.min(w, h) / 10.2;
-    return {
-      x: w * 0.5 + (rx - ry) * scale * 0.94,
-      y: h * 0.56 + (rx + ry) * scale * 0.49 - gz * scale * 0.92,
-      s: scale
+  document.querySelectorAll('.pin').forEach(pin => {
+    pin.onclick = () => {
+      document.querySelectorAll('.pin').forEach(x => x.classList.remove('active'));
+      pin.classList.add('active');
+      activePart = pin.dataset.part;
+      renderPartDetail();
     };
-  }
-
-  function drawPoly(pts, fill, stroke, lw = 1) {
-    ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
-    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
-    ctx.closePath();
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
-  }
-
-  function drawBox(gx, gy, gz, w, d, h, topC, leftC, rightC, strokeC = 'rgba(70,40,20,0.08)') {
-    const p000 = iso(gx, gy, gz), p100 = iso(gx+w, gy, gz), p110 = iso(gx+w, gy+d, gz), p010 = iso(gx, gy+d, gz);
-    const p001 = iso(gx, gy, gz+h), p101 = iso(gx+w, gy, gz+h), p111 = iso(gx+w, gy+d, gz+h), p011 = iso(gx, gy+d, gz+h);
-    drawPoly([p010, p110, p111, p011], leftC, strokeC, 0.8);
-    drawPoly([p100, p110, p111, p101], rightC, strokeC, 0.8);
-    drawPoly([p001, p101, p111, p011], topC, strokeC, 0.8);
-  }
-
-  function drawIsoCircle(gx, gy, gz, rx, ry, fill, stroke) {
-    const c = iso(gx, gy, gz);
-    ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(c.x, c.y, rx * c.s, ry * c.s, 0, 0, Math.PI * 2);
-    if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-    if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
-    ctx.restore();
-  }
-
-  function drawCylinder(gx, gy, gz, rad, h, topC, sideC) {
-    const bot = iso(gx, gy, gz), top = iso(gx, gy, gz + h);
-    const rx = rad * bot.s * 1.15, ry = rad * bot.s * 0.58;
-    ctx.fillStyle = sideC;
-    ctx.beginPath();
-    ctx.ellipse(bot.x, bot.y, rx, ry, 0, 0, Math.PI);
-    ctx.lineTo(top.x - rx, top.y);
-    ctx.ellipse(top.x, top.y, rx, ry, 0, Math.PI, 0, true);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = topC;
-    ctx.beginPath();
-    ctx.ellipse(top.x, top.y, rx, ry, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(70,40,20,0.08)'; ctx.lineWidth = 1; ctx.stroke();
-  }
-
-  function drawPlant(gx, gy, gz) {
-    drawCylinder(gx, gy, gz, 0.24, 0.34, '#d98a5f', '#be6e44');
-    const c = iso(gx, gy, gz + 0.36);
-    const s = c.s;
-    const leaves = [
-      [-0.22, -0.25, '#59b36b'], [0.22, -0.22, '#6bc47d'],
-      [-0.14, -0.42, '#7ad48b'], [0.14, -0.38, '#53a864'], [0, -0.5, '#86de96']
-    ];
-    for (const [lx, ly, col] of leaves) {
-      ctx.fillStyle = col;
-      ctx.beginPath();
-      ctx.ellipse(c.x + lx * s, c.y + ly * s, s * 0.16, s * 0.1, lx * 1.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  function drawRoom() {
-    const w = wrap.clientWidth || 360, h = wrap.clientHeight || 270;
-    ctx.clearRect(0, 0, w, h);
-
-    // Thick clay base platform
-    drawBox(0, 0, -0.42, 6, 6, 0.42,
-      isNight ? '#44372e' : '#f3dec4',
-      isNight ? '#2e251f' : '#dfc19f',
-      isNight ? '#241c18' : '#cca983'
-    );
-
-    // Wood plank lines on floor
-    ctx.save();
-    ctx.strokeStyle = isNight ? 'rgba(0,0,0,0.18)' : 'rgba(165,115,65,0.16)';
-    ctx.lineWidth = 1;
-    for (let i = 1; i < 6; i++) {
-      const a = iso(0, i, 0.005), b = iso(6, i, 0.005);
-      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    }
-    ctx.restore();
-
-    // Cream & soft sage clay walls
-    drawBox(0, -0.22, 0, 6, 0.22, 2.35,
-      isNight ? '#3d425c' : '#fffdf8',
-      isNight ? '#2f344b' : '#f7efe3',
-      isNight ? '#262b3f' : '#ecdfd0'
-    );
-    drawBox(-0.22, 0, 0, 0.22, 6, 2.35,
-      isNight ? '#3d425c' : '#fffdf8',
-      isNight ? '#343952' : '#f3e8da',
-      isNight ? '#252a3c' : '#e6d6c3'
-    );
-
-    // Large cozy window + sky/stars + sunlight beam
-    const w1 = iso(0.02, 1.1, 0.65), w2 = iso(0.02, 3.3, 0.65), w3 = iso(0.02, 3.3, 1.85), w4 = iso(0.02, 1.1, 1.85);
-    drawPoly([w1, w2, w3, w4], isNight ? '#1c2754' : '#c7ecff', '#ffffff', 4);
-    const wm1 = iso(0.02, 2.2, 0.65), wm2 = iso(0.02, 2.2, 1.85);
-    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
-    ctx.beginPath(); ctx.moveTo(wm1.x, wm1.y); ctx.lineTo(wm2.x, wm2.y); ctx.stroke();
-
-    if (!isNight) {
-      // Warm sunlight beam onto floor
-      ctx.save();
-      ctx.fillStyle = 'rgba(255, 245, 200, 0.26)';
-      drawPoly([iso(0.1,1.1,0.01), iso(0.1,3.3,0.01), iso(2.4,3.8,0.01), iso(2.4,1.6,0.01)], 'rgba(255,246,204,0.28)');
-      ctx.restore();
-    } else {
-      const m = iso(0.02, 2.7, 1.5);
-      ctx.fillStyle = '#ffe58f'; ctx.beginPath(); ctx.arc(m.x, m.y, 7, 0, Math.PI * 2); ctx.fill();
-    }
-
-    // Wall shelf + mini picture frame on right wall
-    drawBox(1.5, 0.02, 1.35, 1.4, 0.24, 0.08, '#dfb284', '#c99867', '#b38152');
-    drawBox(3.6, 0.02, 1.15, 0.8, 0.05, 0.65, '#fff', '#f5a9bc', '#e58aa0');
-
-    // Cozy round rugs
-    drawIsoCircle(3.05, 3.1, 0.015, 1.35, 0.7, isNight ? 'rgba(255,230,190,0.14)' : '#fff5e6', 'rgba(220,180,140,0.45)');
-    drawIsoCircle(1.45, 4.65, 0.015, 1.15, 0.6, isNight ? 'rgba(245,180,200,0.16)' : '#ffeaf0', 'rgba(235,165,185,0.45)');
-
-    // 1) Work Desk + Monitor + Lamp + Mug (work)
-    drawBox(0.75, 0.55, 0, 1.25, 0.65, 0.52, '#f0c99e', '#dca977', '#c7915f');
-    drawBox(1.12, 0.68, 0.52, 0.5, 0.1, 0.34, '#4c566a', '#3b4252', '#2e3440'); // monitor
-    drawBox(1.15, 0.72, 0.56, 0.44, 0.03, 0.26, '#88c0d0', '#88c0d0', '#88c0d0'); // glowing screen
-    drawCylinder(0.9, 0.85, 0.52, 0.08, 0.12, '#fff', '#ffb38a'); // mug
-
-    // 2) Bookshelf with colorful books (search)
-    drawBox(4.1, 0.3, 0, 1.35, 0.42, 1.35, '#e6bc8e', '#cfa070', '#ba8a5a');
-    drawBox(4.2, 0.34, 0.85, 0.22, 0.3, 0.34, '#ff8a80', '#ff8a80', '#e57373');
-    drawBox(4.45, 0.34, 0.85, 0.22, 0.3, 0.38, '#80d8ff', '#80d8ff', '#40c4ff');
-    drawBox(4.7, 0.34, 0.85, 0.22, 0.3, 0.31, '#ffd180', '#ffd180', '#ffab40');
-    drawBox(4.95, 0.34, 0.85, 0.22, 0.3, 0.36, '#b9f6ca', '#b9f6ca', '#69f0ae');
-
-    // 3) Round Clay Meeting Table + Tea Pot (meet)
-    drawCylinder(3.05, 3.1, 0, 0.18, 0.44, '#d9ab7c', '#c2905f'); // leg
-    drawCylinder(3.05, 3.1, 0.44, 0.68, 0.09, '#fff7eb', '#ebd8c0'); // round table top
-    drawCylinder(3.05, 3.1, 0.53, 0.12, 0.14, '#ffe082', '#ffca28'); // center lamp/pot
-
-    // 4) Fluffy Lounge Sofa + Cushion (lounge)
-    drawBox(0.65, 4.25, 0, 1.45, 0.72, 0.36, '#ffc2d1', '#f39fb5', '#df829b');
-    drawBox(0.65, 4.25, 0.36, 1.45, 0.24, 0.42, '#ffd4df', '#f39fb5', '#df829b');
-    drawBox(0.8, 4.5, 0.36, 0.32, 0.25, 0.22, '#fff9c4', '#fff59d', '#ffee58'); // yellow pillow
-
-    // 5) Think Corner: Monstera Plant + Beanbag (think)
-    drawCylinder(4.65, 4.55, 0, 0.44, 0.28, '#c8ecd0', '#9fd6ac'); // beanbag
-    drawPlant(5.25, 4.05, 0);
-    drawPlant(0.42, 0.42, 0);
-
-    // Draw Cute Clay Characters sorted by depth
-    const sorted = [...agents].sort((a, b) => (a.gx + a.gy) - (b.gx + b.gy));
-    for (const ag of sorted) {
-      ag.gx += (ag.tx - ag.gx) * 0.08;
-      ag.gy += (ag.ty - ag.gy) * 0.08;
-      const moving = Math.hypot(ag.tx - ag.gx, ag.ty - ag.gy) > 0.04;
-      const bob = Math.sin(tick * (moving ? 0.32 : 0.09) + (ag.id === 'muse' ? 2 : 0)) * (moving ? 0.09 : 0.03);
-      const pos = iso(ag.gx, ag.gy, 0.1 + Math.max(0, bob));
-      const s = pos.s;
-
-      // Soft shadow
-      ctx.beginPath();
-      const sh = iso(ag.gx, ag.gy, 0.02);
-      ctx.ellipse(sh.x, sh.y, s * 0.34, s * 0.17, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(60,30,10,0.16)'; ctx.fill();
-
-      ctx.save(); ctx.translate(pos.x, pos.y);
-      // Clay body with soft gradient
-      const grad = ctx.createRadialGradient(-s*0.1, -s*0.5, s*0.05, 0, -s*0.3, s*0.6);
-      if (ag.id === 'nyom') {
-        grad.addColorStop(0, '#ffa370'); grad.addColorStop(1, '#f76320');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.roundRect(-s*0.27, -s*0.64, s*0.32, s*0.64, s*0.15);
-        ctx.roundRect(-s*0.27, -s*0.30, s*0.58, s*0.30, s*0.15);
-        ctx.fill();
-      } else if (ag.id === 'muse') {
-        grad.addColorStop(0, '#6ce5d6'); grad.addColorStop(1, '#20a090');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.roundRect(-s*0.29, -s*0.60, s*0.58, s*0.60, s*0.26); ctx.fill();
-        ctx.strokeStyle = '#20a090'; ctx.lineWidth = 2.5;
-        ctx.beginPath(); ctx.moveTo(0, -s*0.60); ctx.lineTo(0, -s*0.77); ctx.stroke();
-        ctx.fillStyle = '#ffe066'; ctx.beginPath(); ctx.arc(0, -s*0.80, s*0.065, 0, Math.PI*2); ctx.fill();
-      } else {
-        grad.addColorStop(0, '#a89cff'); grad.addColorStop(1, '#6857e0');
-        ctx.fillStyle = grad;
-        ctx.beginPath(); ctx.roundRect(-s*0.26, -s*0.58, s*0.52, s*0.58, s*0.24); ctx.fill();
-      }
-
-      // Cute rosy cheeks
-      ctx.fillStyle = 'rgba(255, 130, 150, 0.55)';
-      ctx.beginPath();
-      ctx.ellipse(-s*0.16, -s*0.28, s*0.055, s*0.032, 0, 0, Math.PI*2);
-      ctx.ellipse(s*0.15, -s*0.28, s*0.055, s*0.032, 0, 0, Math.PI*2);
-      ctx.fill();
-
-      // Blinking eyes
-      const blink = (Math.floor(tick / 90) % 7 === 0) && (tick % 90 < 6);
-      ctx.fillStyle = '#2e241d';
-      if (blink) {
-        ctx.fillRect(-s*0.14, -s*0.38, s*0.08, 2); ctx.fillRect(s*0.04, -s*0.38, s*0.08, 2);
-      } else {
-        ctx.beginPath(); ctx.arc(-s*0.09, -s*0.38, s*0.045, 0, Math.PI*2); ctx.arc(s*0.09, -s*0.38, s*0.045, 0, Math.PI*2); ctx.fill();
-        ctx.fillStyle = '#fff';
-        ctx.beginPath(); ctx.arc(-s*0.105, -s*0.395, s*0.015, 0, Math.PI*2); ctx.arc(s*0.075, -s*0.395, s*0.015, 0, Math.PI*2); ctx.fill();
-      }
-
-      // Name pill
-      ctx.font = '700 10.5px sans-serif';
-      const tw = ctx.measureText(ag.name).width + 12;
-      ctx.fillStyle = ag.id === selectedAgentId ? '#2e241d' : 'rgba(255,255,255,0.92)';
-      ctx.beginPath(); ctx.roundRect(-tw/2, -s*1.02, tw, 16, 8); ctx.fill();
-      ctx.fillStyle = ag.id === selectedAgentId ? '#ffffff' : '#2e241d';
-      ctx.textAlign = 'center'; ctx.fillText(ag.name, 0, -s*1.02 + 11.5);
-      ctx.restore();
-      ag._sx = pos.x; ag._sy = pos.y - s*0.36;
-    }
-
-    // Speech bubble
-    const sel = agents.find(a => a.id === selectedAgentId);
-    if (sel && sel.msg && sel._sx) {
-      ctx.save(); ctx.font = '600 11px sans-serif';
-      const txt = sel.msg, bw = Math.min(200, ctx.measureText(txt).width + 16);
-      const bx = Math.max(8, Math.min(w - bw - 8, sel._sx - bw/2)), by = Math.max(38, sel._sy - 50);
-      ctx.fillStyle = 'rgba(255,255,255,0.96)'; ctx.strokeStyle = sel.color; ctx.lineWidth = 1.6;
-      ctx.beginPath(); ctx.roundRect(bx, by, bw, 24, 11); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#2e241d'; ctx.textAlign = 'center'; ctx.fillText(txt, bx + bw/2, by + 15.5, bw - 12);
-      ctx.restore();
-    }
-  }
-  function loop() { tick++; drawRoom(); requestAnimationFrame(loop); }
-  loop();
-
-  wrap.addEventListener('pointerdown', e => {
-    dragging = true; lastX = e.clientX;
-    const rect = canvas.getBoundingClientRect();
-    const px = e.clientX - rect.left, py = e.clientY - rect.top;
-    for (const ag of agents) {
-      if (ag._sx && Math.hypot(px - ag._sx, py - ag._sy) < 28) { selectedAgentId = ag.id; renderAgents(); break; }
-    }
   });
-  window.addEventListener('pointermove', e => {
-    if (!dragging) return;
-    const dx = e.clientX - lastX; lastX = e.clientX;
-    yaw = Math.max(-0.42, Math.min(0.42, yaw + dx * 0.005));
-  });
-  window.addEventListener('pointerup', () => { dragging = false; });
-  document.getElementById('resetViewBtn').onclick = () => { yaw = 0; };
-  document.getElementById('themeBtn').onclick = () => {
-    isNight = !isNight; wrap.classList.toggle('night', isNight);
-    document.getElementById('themeBtn').textContent = isNight ? '🌙 밤' : '☀️ 낮';
-    sessionStorage.setItem('office_night', isNight ? '1' : '0');
-  };
 
-  function renderAgents() {
-    const strip = document.getElementById('agentStrip'); strip.innerHTML = '';
-    agents.forEach(ag => {
-      const card = document.createElement('div');
-      card.className = 'agent-mini' + (ag.id === selectedAgentId ? ' active' : '');
-      card.onclick = e => { if (e.target.tagName !== 'SELECT') { selectedAgentId = ag.id; renderAgents(); } };
-      const head = document.createElement('div'); head.className = 'agent-head';
-      head.innerHTML = `<span class="agent-name"><span class="dot-tag" style="background:${ag.color}"></span>${ag.name}</span>`;
-      const sel = document.createElement('select'); sel.className = 'zone-select';
-      for (const [zk, zv] of Object.entries(ZONES)) {
-        const opt = document.createElement('option'); opt.value = zk; opt.textContent = zv.label;
-        if (ag.zone === zk) opt.selected = true;
-        sel.appendChild(opt);
-      }
-      sel.onchange = async () => {
-        ag.zone = sel.value; ag.tx = ZONES[sel.value].gx; ag.ty = ZONES[sel.value].gy;
-        selectedAgentId = ag.id; renderAgents();
-        try { await sb(`office_agents?id=eq.${ag.id}`, { method: 'PATCH', body: { zone: ag.zone, updated_at: new Date().toISOString() } }); } catch(e) {}
-      };
-      const role = document.createElement('div'); role.className = 'agent-zone'; role.textContent = ag.msg || ag.role;
-      card.append(head, role, sel); strip.appendChild(card);
-    });
+  function switchTab(name) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    document.querySelectorAll('.view-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
   }
-
   document.querySelectorAll('.tab-btn').forEach(btn => {
-    btn.onclick = () => {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-body').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active'); document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
-    };
+    btn.onclick = () => switchTab(btn.dataset.tab);
   });
 
   function renderChats() {
@@ -647,7 +416,7 @@
       row.querySelector('.msg-bubble').textContent = c.text;
       list.appendChild(row);
     });
-    if (atBottom || chats.length <= 5) list.scrollTop = list.scrollHeight;
+    if (atBottom || chats.length <= 6) list.scrollTop = list.scrollHeight;
   }
 
   async function addChat() {
@@ -672,7 +441,7 @@
     tasks.filter(t => taskFilter === 'all' || t.status === taskFilter).forEach(t => {
       const item = document.createElement('div'); item.className = 'task-item';
       item.innerHTML = `
-        <div class="task-main">
+        <div style="min-width:0;flex:1;">
           <div class="task-title ${t.status === 'done' ? 'done' : ''}"></div>
           <div class="task-tags"><span class="tag">${t.owner}</span><span class="tag">${STATUS_LABEL[t.status] || '대기'}</span></div>
         </div>
@@ -737,26 +506,22 @@
         sb('office_tokens?select=*&order=id.asc'),
         sb('office_tasks?select=*&order=id.desc')
       ]);
-      if (agRows && agRows.length) {
-        agRows.forEach(r => {
-          const cur = agents.find(a => a.id === r.id);
-          const z = ZONES[r.zone] || ZONES.work;
-          if (cur) { cur.zone = r.zone; cur.msg = r.msg; cur.tx = z.gx; cur.ty = z.gy; }
-        });
-        renderAgents();
-      }
+      if (agRows) agents = agRows;
       if (chRows) { chats = chRows; renderChats(); }
       if (tsRows) { tasks = tsRows; renderTasks(); }
       if (tkRows) { tokens = tkRows; renderTokens(); }
+      renderPartDetail();
       document.getElementById('liveDot').classList.add('ok');
-      document.getElementById('roomStatusText').textContent = '실시간 연결됨';
+      document.getElementById('liveDotHero').classList.add('ok');
+      document.getElementById('roomStatusText').textContent = '실시간 ON';
     } catch (e) {
       document.getElementById('liveDot').classList.remove('ok');
-      document.getElementById('roomStatusText').textContent = '테이블 생성 대기 중';
+      document.getElementById('liveDotHero').classList.remove('ok');
+      document.getElementById('roomStatusText').textContent = '연결 대기';
     }
   }
 
-  renderAgents();
+  renderPartDetail();
   syncAll();
   setInterval(syncAll, 5000);
 })();
