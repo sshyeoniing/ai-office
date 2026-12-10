@@ -262,8 +262,8 @@
       <div class="scene-wrap">
         <img class="scene-img" src="office-bg.png" alt="2.5D 클레이 비서 오피스">
         <button class="pin" style="left:21%;top:34%;" data-part="meet" type="button"><span class="pin-dot"></span>대회의실</button>
-        <button class="pin active" style="left:56%;top:27%;" data-part="nyom" type="button"><span class="pin-dot"></span><span id="pinNyom">지휘실 · 뇸뇸</span></button>
-        <button class="pin" style="left:79%;top:49%;" data-part="lounge" type="button"><span class="pin-dot"></span>라운지</button>
+        <button class="pin active" style="left:56%;top:27%;" data-part="nyom" type="button"><span class="pin-dot"></span><span id="pinNyom">지휘실 · 승현</span></button>
+        <button class="pin" style="left:79%;top:49%;" data-part="lounge" type="button"><span class="pin-dot"></span>라운지 · 뇸뇸</button>
         <button class="pin" style="left:24%;top:80%;" data-part="event" type="button"><span class="pin-dot"></span>경품 · 체험단</button>
         <button class="pin" style="left:49%;top:82%;" data-part="muse" type="button"><span class="pin-dot"></span><span id="pinMuse">서칭 · 냥냥</span></button>
         <button class="pin" style="left:75%;top:84%;" data-part="travel" type="button"><span class="pin-dot"></span>여행 · 쇼핑</button>
@@ -348,10 +348,10 @@
   }
 
   const PARTS = {
-    nyom:   { title: '지휘실 · 뇸뇸', owner: '피클 비서', msg: '오사카·다낭 일정과 경품 루틴 챙기는 중!' },
-    muse:   { title: '서칭 · 뮤즈', owner: '메타 뮤즈', msg: '공용 회의실 출근 대기 중 ✨' },
-    meet:   { title: '대회의실', owner: '뇸뇸 & 뮤즈', msg: '안건 조율 및 브리핑 회의 공간이에요.' },
-    lounge: { title: '라운지', owner: '승현님', msg: '편하게 커피 한 잔 하며 보고 받는 곳 ☕' },
+    nyom:   { title: '지휘실 · 승현님', owner: '총괄 대표님', msg: '오늘 일정·지휘 총괄 중! 👑' },
+    muse:   { title: '서칭 · 냥냥', owner: '메타 뮤즈', msg: '공용 회의실 출근 대기 중 ✨' },
+    meet:   { title: '대회의실', owner: '뇸뇸 & 냥냥', msg: '안건 조율 및 브리핑 회의 공간이에요.' },
+    lounge: { title: '라운지 · 뇸뇸', owner: '피클 비서', msg: '오사카·다낭 일정과 경품 루틴 챙기는 중!' },
     event:  { title: '경품 · 체험단팀', owner: '매일 10시 루틴', msg: '오늘 문체부 K-공감·교보교육재단 2건 응모 완료!' },
     travel: { title: '여행 · 쇼핑팀', owner: '오사카 & 다낭', msg: '오늘 16:50 클룩 USJ 1+1 · 다낭 0.5박 숙소 대기 중' }
   };
@@ -513,10 +513,9 @@
         const mName = (m && m.name) ? m.name : '냥냥';
         const nName = (n && n.name) ? n.name : '뇸뇸';
         PARTS.muse.title = '서칭 · ' + mName;
-        PARTS.nyom.title = '지휘실 · ' + nName;
+        PARTS.lounge.title = '라운지 · ' + nName;
         PARTS.meet.owner = nName + ' & ' + mName;
         document.getElementById('pinMuse').textContent = '서칭 · ' + mName;
-        document.getElementById('pinNyom').textContent = '지휘실 · ' + nName;
         document.getElementById('duoChip').textContent = nName + ' & ' + mName;
         const mb = document.getElementById('mentionMuseBtn');
         mb.textContent = '@' + mName;
