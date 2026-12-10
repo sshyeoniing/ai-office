@@ -254,7 +254,7 @@
       <div class="chip-row">
         <span class="stat-chip dark"><span class="live-dot" id="liveDotHero"></span><span id="roomStatusText">연결 중</span></span>
         <span class="stat-chip">가동 6파트</span>
-        <span class="stat-chip">뇸뇸 &amp; 뮤즈</span>
+        <span class="stat-chip" id="duoChip">뇸뇸 &amp; 냥냥</span>
       </div>
     </div>
 
@@ -262,10 +262,10 @@
       <div class="scene-wrap">
         <img class="scene-img" src="office-bg.png" alt="2.5D 클레이 비서 오피스">
         <button class="pin" style="left:21%;top:34%;" data-part="meet" type="button"><span class="pin-dot"></span>대회의실</button>
-        <button class="pin active" style="left:56%;top:27%;" data-part="nyom" type="button"><span class="pin-dot"></span>지휘실 · 뇸뇸</button>
+        <button class="pin active" style="left:56%;top:27%;" data-part="nyom" type="button"><span class="pin-dot"></span><span id="pinNyom">지휘실 · 뇸뇸</span></button>
         <button class="pin" style="left:79%;top:49%;" data-part="lounge" type="button"><span class="pin-dot"></span>라운지</button>
         <button class="pin" style="left:24%;top:80%;" data-part="event" type="button"><span class="pin-dot"></span>경품 · 체험단</button>
-        <button class="pin" style="left:49%;top:82%;" data-part="muse" type="button"><span class="pin-dot"></span>서칭 · 뮤즈</button>
+        <button class="pin" style="left:49%;top:82%;" data-part="muse" type="button"><span class="pin-dot"></span><span id="pinMuse">서칭 · 냥냥</span></button>
         <button class="pin" style="left:75%;top:84%;" data-part="travel" type="button"><span class="pin-dot"></span>여행 · 쇼핑</button>
       </div>
       <div class="scene-caption">✦ 핀을 탭하면 파트별 상세가 열려요</div>
@@ -280,7 +280,7 @@
       <div class="chat-list" id="chatList"></div>
       <div class="mention-bar">
         <button class="mention-chip" data-mention="@뇸뇸 ">@뇸뇸</button>
-        <button class="mention-chip" data-mention="@뮤즈 ">@뮤즈</button>
+        <button class="mention-chip" id="mentionMuseBtn" data-mention="@냥냥 ">@냥냥</button>
         <button class="mention-chip" data-mention="@전체 ">@전체</button>
       </div>
       <div class="input-row">
@@ -506,7 +506,22 @@
         sb('office_tokens?select=*&order=id.asc'),
         sb('office_tasks?select=*&order=id.desc')
       ]);
-      if (agRows) agents = agRows;
+      if (agRows) {
+        agents = agRows;
+        const m = agents.find(x => x.id === 'muse');
+        const n = agents.find(x => x.id === 'nyom');
+        const mName = (m && m.name) ? m.name : '냥냥';
+        const nName = (n && n.name) ? n.name : '뇸뇸';
+        PARTS.muse.title = '서칭 · ' + mName;
+        PARTS.nyom.title = '지휘실 · ' + nName;
+        PARTS.meet.owner = nName + ' & ' + mName;
+        document.getElementById('pinMuse').textContent = '서칭 · ' + mName;
+        document.getElementById('pinNyom').textContent = '지휘실 · ' + nName;
+        document.getElementById('duoChip').textContent = nName + ' & ' + mName;
+        const mb = document.getElementById('mentionMuseBtn');
+        mb.textContent = '@' + mName;
+        mb.dataset.mention = '@' + mName + ' ';
+      }
       if (chRows) { chats = chRows; renderChats(); }
       if (tsRows) { tasks = tsRows; renderTasks(); }
       if (tkRows) { tokens = tkRows; renderTokens(); }
